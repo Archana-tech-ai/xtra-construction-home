@@ -8,8 +8,13 @@
   --color-brand-gray: #8b8b8b;
   --color-brand-light: #f1f1f1;
   --color-brand-border: rgba(36, 51, 68, 0.08);
-  --font-sans: var(--font-poppins), var(--font-roboto), Arial, sans-serif;
-  --font-secondary: var(--font-roboto), Arial, sans-serif;
+  --font-sans: var(--font-poppins), "Poppins", var(--font-roboto), sans-serif;
+  --font-secondary: var(--font-roboto), "Roboto", var(--font-poppins), sans-serif;
+}
+
+::selection {
+  background: #f4c03b;
+  color: #243344;
 }
 
 html,
@@ -18,67 +23,119 @@ body {
   overflow-x: hidden;
   background-color: #ffffff;
   color: #243344;
+  font-family: var(--font-poppins), "Poppins", Arial, sans-serif;
 }
 
-/* Custom utility container matching XtraTheme 1140px boxed width */
+/* Custom utility container matching XtraTheme ~1240px–1300px wide boxed layout */
 .site-container {
   width: 100%;
-  max-width: 1140px;
+  max-width: 1240px;
   margin-left: auto;
   margin-right: auto;
-  padding-left: 1rem;
-  padding-right: 1rem;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
 }
 
-@media (min-width: 1280px) {
+.site-container-wide {
+  width: 100%;
+  max-width: 1360px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+}
+
+@media (min-width: 1380px) {
   .site-container {
     padding-left: 0;
     padding-right: 0;
   }
 }
 
-/* Oversized faint section watermarks */
+/* Oversized faint section watermarks (hidden on small mobile like reference) */
 .section-watermark {
-  font-family: var(--font-poppins), Arial, sans-serif;
+  font-family: var(--font-poppins), "Poppins", Arial, sans-serif;
   font-weight: 800;
-  color: rgba(244, 192, 59, 0.14);
+  color: rgba(244, 192, 59, 0.1);
   letter-spacing: 0.02em;
   line-height: 1;
   user-select: none;
   pointer-events: none;
 }
 
-/* 3D Flip Box for Features at a Glance */
+@media (max-width: 767px) {
+  .section-watermark {
+    display: none;
+  }
+}
+
+/* Tactile 2px button nudge matching XTRA global button hover */
+.btn-tactile {
+  transition:
+    background-color 280ms ease,
+    color 280ms ease,
+    transform 180ms ease,
+    box-shadow 280ms ease;
+}
+
+.btn-tactile:hover {
+  transform: translateY(2px);
+}
+
+/* 3D Vertical Bottom-Hinged Bend-In Flip for Features at a Glance (exact XTRA fx_backed_bend_in) */
 .flip-card {
-  perspective: 1200px;
+  perspective: 950px;
 }
 
 .flip-card-inner {
   position: relative;
   width: 100%;
   height: 100%;
-  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
   transform-style: preserve-3d;
-}
-
-.flip-card:hover .flip-card-inner,
-.flip-card.is-flipped .flip-card-inner {
-  transform: rotateY(180deg);
 }
 
 .flip-card-front,
 .flip-card-back {
   position: absolute;
   inset: 0;
+  transform-origin: center bottom;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
+  transition:
+    transform 0.58s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.45s ease;
+}
+
+.flip-card-front {
+  transform: rotateX(0deg);
+  opacity: 1;
+  z-index: 2;
 }
 
 .flip-card-back {
-  transform: rotateY(180deg);
+  transform: rotateX(95deg);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
 }
 
-/* Diagonal Hero Stripes */
+.flip-card:hover .flip-card-front,
+.flip-card.is-flipped .flip-card-front {
+  transform: rotateX(-95deg);
+  opacity: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.flip-card:hover .flip-card-back,
+.flip-card.is-flipped .flip-card-back {
+  transform: rotateX(0deg);
+  opacity: 1;
+  z-index: 2;
+  pointer-events: auto;
+}
+
+/* Diagonal Hero Stripes — keep skew on INNER element so Framer Motion never overrides it */
 .hero-stripe-light {
   transform: skewX(-33deg);
   background: rgba(244, 192, 59, 0.25);
@@ -89,7 +146,19 @@ body {
   background: #f4c03b;
 }
 
-/* Service card subtle bob on hover */
+/* Service card subtle lift + icon bob (cz_sbi_fx_2 + fx_bob_hover) */
+@keyframes iconBob {
+  0% {
+    transform: translateY(-6px);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+  100% {
+    transform: translateY(-6px);
+  }
+}
+
 .service-card {
   transition:
     background-color 0.35s ease,
@@ -99,10 +168,14 @@ body {
 }
 
 .service-card:hover {
-  transform: translateY(-10px);
+  transform: translateY(-8px);
 }
 
-/* Custom gold scrollbar */
+.service-card:hover .service-icon-bob {
+  animation: iconBob 1.1s ease-in-out infinite;
+}
+
+/* Custom gold/navy scrollbar */
 ::-webkit-scrollbar {
   width: 10px;
 }

@@ -276,11 +276,11 @@ export const TESTIMONIALS: TestimonialItem[] = [
 ];
 
 export const CLIENT_LOGOS = [
-  { name: "Partner 4", src: "/images/logo-4.png" },
-  { name: "Partner 5", src: "/images/logo-5.png" },
-  { name: "Partner 3", src: "/images/logo-3.png" },
-  { name: "Partner 1", src: "/images/logo-1.png" },
-  { name: "Partner 2", src: "/images/logo-2.png" },
+  { name: "Construction Company", src: "/images/logo-4.png" },
+  { name: "Architecture Firm", src: "/images/logo-5.png" },
+  { name: "Giant Construction", src: "/images/logo-3.png" },
+  { name: "Build Solutions", src: "/images/logo-1.png" },
+  { name: "Construction Group", src: "/images/logo-2.png" },
 ];
 
 export const QUOTE_DEPARTMENTS = [

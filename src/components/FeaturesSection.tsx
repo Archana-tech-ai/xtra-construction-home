@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { motion } from "framer-motion";
+import { ChevronUp } from "lucide-react";
 import { FEATURES } from "@/data/siteData";
 
 export default function FeaturesSection() {
@@ -11,53 +11,47 @@ export default function FeaturesSection() {
   return (
     <section
       id="features"
-      className="relative w-full py-20 lg:py-28 bg-[#243344] overflow-hidden"
+      className="relative w-full pt-24 pb-20 lg:pt-[115px] lg:pb-0 bg-[#243344] overflow-visible z-20"
     >
-      {/* Background construction image layer */}
+      {/* Subtle crane background photo clearly visible through #243344 tint */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-cover bg-center opacity-20"
+        className="absolute inset-0 bg-cover bg-center opacity-35 overflow-hidden"
         style={{ backgroundImage: "url('/images/row-bg.jpg')" }}
       />
       <div
         aria-hidden="true"
-        className="absolute inset-0 bg-[#243344]/85"
+        className="absolute inset-0 bg-[#243344]/72 overflow-hidden"
       />
 
       <div className="site-container relative z-10">
         {/* Section header */}
-        <motion.div
-          initial={{ y: 24, opacity: 0 }}
-          whileInView={{ y: 0, opacity: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-14"
-        >
+        <div className="text-center mb-14 lg:mb-[92px]">
           <img
             src="/images/safety-icon.png"
             alt="Construction safety helmet"
-            className="w-16 h-auto mx-auto mb-5 object-contain"
+            className="w-[80px] h-[67px] mx-auto mb-10 object-contain"
           />
-          <p className="text-[#f4c03b] text-[18px] sm:text-[22px] tracking-[0.06em] uppercase font-normal mb-2">
+          <p className="text-[#f4c03b] text-[18px] sm:text-[22px] lg:text-[24px] tracking-[0.04em] uppercase font-normal mb-5">
             FEATURES AT A GLANCE
           </p>
-          <h2 className="text-white text-[30px] sm:text-[42px] lg:text-[50px] font-bold leading-[1.15]">
+          <h2 className="text-white text-[28px] sm:text-[38px] lg:text-[50px] font-bold leading-[1.15]">
             We know what your needs are
           </h2>
-        </motion.div>
+        </div>
 
-        {/* 3-Column Interactive 3D Flip Boxes */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-7">
-          {FEATURES.map((feature, index) => {
+        {/* 3-Column Bottom-Hinged 3D Bend-In Flip Cards (exact XTRA fx_backed_bend_in) */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 lg:-mb-[100px]">
+          {FEATURES.map((feature) => {
             const isFlipped = flippedId === feature.id;
             return (
-              <motion.div
+              <div
                 key={feature.id}
-                initial={{ y: 28, opacity: 0 }}
-                whileInView={{ y: 0, opacity: 1 }}
-                viewport={{ once: true, amount: 0.2 }}
-                transition={{ duration: 0.55, delay: index * 0.1 }}
-                className={`flip-card h-[360px] sm:h-[380px] cursor-pointer ${
+                role="button"
+                tabIndex={0}
+                aria-pressed={isFlipped}
+                aria-label={`${feature.title} — flip card for details`}
+                className={`flip-card h-[400px] sm:h-[440px] lg:h-[510px] cursor-pointer outline-none focus-visible:ring-2 focus-visible:ring-[#f4c03b] ${
                   isFlipped ? "is-flipped" : ""
                 }`}
                 onClick={() =>
@@ -65,47 +59,74 @@ export default function FeaturesSection() {
                     prev === feature.id ? null : feature.id
                   )
                 }
+                onKeyDown={(e) => {
+                  if (e.key === "Enter" || e.key === " ") {
+                    e.preventDefault();
+                    setFlippedId((prev) =>
+                      prev === feature.id ? null : feature.id
+                    );
+                  }
+                }}
               >
-                <div className="flip-card-inner shadow-[0_18px_40px_rgba(0,0,0,0.28)]">
-                  {/* Front Face */}
+                <div className="flip-card-inner shadow-[0_10px_50px_rgba(36,51,68,0.22)]">
+                  {/* Front Face — inset dark bottom bar with serif title + white chevron */}
                   <div className="flip-card-front overflow-hidden">
                     <img
                       src={feature.image}
                       alt={feature.title}
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-x-0 bottom-0 bg-[#243344]/80 py-5 px-6 text-center">
-                      <h3 className="text-white text-[22px] font-medium">
+                    <div className="absolute left-3 right-3 bottom-3 sm:left-4 sm:right-4 sm:bottom-4 bg-[#243344]/72 py-[28px] px-[32px] flex items-center justify-between gap-4">
+                      <h3
+                        className="text-white text-[22px] font-normal"
+                        style={{
+                          fontFamily: "Georgia, 'Times New Roman', serif",
+                        }}
+                      >
                         {feature.title}
                       </h3>
+                      <ChevronUp className="w-5 h-5 text-white shrink-0 stroke-[2.5]" />
                     </div>
                   </div>
 
-                  {/* Back Face */}
+                  {/* Back Face — swings up vertically from bottom hinge, left-aligned yellow panel */}
                   <div className="flip-card-back overflow-hidden">
                     <img
                       src={feature.image}
                       alt=""
                       className="w-full h-full object-cover"
                     />
-                    <div className="absolute inset-0 bg-[#f4c03b]/95 p-8 flex flex-col items-center justify-center text-center">
-                      <h3 className="text-[#243344] text-[24px] font-bold mb-4">
+                    <div className="absolute inset-0 bg-[#f4c03b]/92 px-8 sm:px-10 py-10 flex flex-col items-start justify-center text-left">
+                      <h3
+                        className="text-[#243344] text-[22px] sm:text-[24px] font-bold mb-6"
+                        style={{
+                          fontFamily: "Georgia, 'Times New Roman', serif",
+                        }}
+                      >
                         {feature.title}
                       </h3>
-                      <p className="text-[#243344]/90 text-[15px] sm:text-[16px] leading-[1.65] mb-7">
+                      <p
+                        className="text-[#243344]/90 text-[15px] sm:text-[16px] leading-[1.75] mb-9"
+                        style={{
+                          fontFamily: "Georgia, 'Times New Roman', serif",
+                        }}
+                      >
                         {feature.description}
                       </p>
                       <Link
                         href={feature.href}
                         onClick={(e) => e.stopPropagation()}
-                        className="bg-white text-[#243344] hover:bg-[#243344] hover:text-[#f4c03b] text-[15px] font-semibold px-7 py-3 transition-colors duration-300"
+                        className="btn-tactile bg-white text-[#243344] hover:bg-[#243344] hover:text-[#f4c03b] text-[14px] font-semibold px-7 py-3 shadow-sm"
+                        style={{
+                          fontFamily: "Georgia, 'Times New Roman', serif",
+                        }}
                       >
                         Learn More ...
                       </Link>
                     </div>
                   </div>
                 </div>
-              </motion.div>
+              </div>
             );
           })}
         </div>

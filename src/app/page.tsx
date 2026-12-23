@@ -8,6 +8,7 @@ import PortfolioSection from "@/components/PortfolioSection";
 import QuoteSection from "@/components/QuoteSection";
 import TestimonialsAndLogos from "@/components/TestimonialsAndLogos";
 import Footer from "@/components/Footer";
+import CookieBanner from "@/components/CookieBanner";
 
 export default function HomePage() {
   return (
@@ -22,6 +23,7 @@ export default function HomePage() {
       <QuoteSection />
       <TestimonialsAndLogos />
       <Footer />
+      <CookieBanner />
     </main>
   );
 }

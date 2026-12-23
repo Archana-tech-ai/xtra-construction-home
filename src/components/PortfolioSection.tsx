@@ -1,12 +1,32 @@
 "use client";
 
-import React, { useState, useEffect } from "react";
-import { Search, X, ChevronLeft, ChevronRight, MapPin, Calendar } from "lucide-react";
-import { motion } from "framer-motion";
+import React, { useState, useEffect, useMemo } from "react";
+import {
+  Search,
+  X,
+  ChevronLeft,
+  ChevronRight,
+  MapPin,
+  Calendar,
+} from "lucide-react";
 import { PROJECTS } from "@/data/siteData";
 
 export default function PortfolioSection() {
+  const [selectedCategory, setSelectedCategory] = useState<string>("All");
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+
+  const categories = useMemo(
+    () => ["All", ...Array.from(new Set(PROJECTS.map((p) => p.category)))],
+    []
+  );
+
+  const visibleProjects = useMemo(
+    () =>
+      selectedCategory === "All"
+        ? PROJECTS
+        : PROJECTS.filter((p) => p.category === selectedCategory),
+    [selectedCategory]
+  );
 
   useEffect(() => {
     if (selectedIndex === null) return;
@@ -14,58 +34,75 @@ export default function PortfolioSection() {
       if (e.key === "Escape") setSelectedIndex(null);
       if (e.key === "ArrowRight")
         setSelectedIndex((prev) =>
-          prev === null ? null : (prev + 1) % PROJECTS.length
+          prev === null ? null : (prev + 1) % visibleProjects.length
         );
       if (e.key === "ArrowLeft")
         setSelectedIndex((prev) =>
-          prev === null ? null : (prev - 1 + PROJECTS.length) % PROJECTS.length
+          prev === null
+            ? null
+            : (prev - 1 + visibleProjects.length) % visibleProjects.length
         );
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [selectedIndex]);
+  }, [selectedIndex, visibleProjects.length]);
 
-  const activeProject = selectedIndex !== null ? PROJECTS[selectedIndex] : null;
+  const activeProject =
+    selectedIndex !== null ? visibleProjects[selectedIndex] : null;
 
   return (
     <section id="projects" className="relative w-full py-20 lg:py-28 bg-white">
-      <div className="site-container">
-        {/* Heading */}
-        <div className="text-center relative mb-14">
+      <div className="site-container-wide">
+        {/* Heading — exact SERVICES watermark behind heading matching reference */}
+        <div className="text-center relative mb-10">
           <span
             aria-hidden="true"
-            className="section-watermark block absolute -top-10 sm:-top-14 left-1/2 -translate-x-1/2 text-[68px] sm:text-[108px] lg:text-[132px] whitespace-nowrap"
+            className="section-watermark block absolute -top-10 sm:-top-14 left-1/2 -translate-x-1/2 text-[68px] sm:text-[108px] lg:text-[138px] whitespace-nowrap"
           >
-            PROJECTS
+            SERVICES
           </span>
-          <motion.div
-            initial={{ y: 20, opacity: 0 }}
-            whileInView={{ y: 0, opacity: 1 }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{ duration: 0.6 }}
-            className="relative z-10"
-          >
-            <p className="text-[#f4c03b] text-[18px] sm:text-[22px] uppercase tracking-[0.04em] mb-2">
+          <div className="relative z-10">
+            <p className="text-[#f4c03b] text-[18px] sm:text-[22px] lg:text-[24px] uppercase tracking-[0.04em] mb-3">
               WE ARE PROFESSIONAL
             </p>
-            <h2 className="text-[#243344] text-[30px] sm:text-[42px] lg:text-[50px] font-bold leading-[1.15]">
+            <h2 className="text-[#243344] text-[28px] sm:text-[38px] lg:text-[50px] font-bold leading-[1.15]">
               Our latest projects
             </h2>
-          </motion.div>
+          </div>
         </div>
 
-        {/* 4x2 Portfolio Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {PROJECTS.map((project, index) => (
-            <motion.button
+        {/* Category Filter Tabs (.cz_grid_filters) */}
+        <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mb-10 lg:mb-14">
+          {categories.map((cat) => {
+            const active = selectedCategory === cat;
+            return (
+              <button
+                key={cat}
+                type="button"
+                onClick={() => {
+                  setSelectedCategory(cat);
+                  setSelectedIndex(null);
+                }}
+                className={`px-5 py-2.5 text-[15px] sm:text-[16px] font-medium transition-all cursor-pointer ${
+                  active
+                    ? "bg-[#f4c03b] text-[#243344] shadow-[0_10px_30px_rgba(244,192,59,0.3)]"
+                    : "bg-transparent text-[#8b8b8b] hover:text-[#243344] hover:bg-[#f1f1f1]"
+                }`}
+              >
+                {cat}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* 4x2 Portfolio Grid — wider ~328px tiles, tight 10px gutter */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[10px]">
+          {visibleProjects.map((project, index) => (
+            <button
               type="button"
               key={project.id}
-              initial={{ y: 24, opacity: 0 }}
-              whileInView={{ y: 0, opacity: 1 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.5, delay: (index % 4) * 0.08 }}
               onClick={() => setSelectedIndex(index)}
-              className="group relative aspect-square overflow-hidden bg-[#243344] cursor-pointer text-left"
+              className="group relative aspect-square overflow-hidden bg-[#243344] cursor-pointer text-left hover:shadow-[0_10px_50px_rgba(36,51,68,0.18)] transition-shadow duration-300"
               aria-label={`View ${project.title}`}
             >
               <img
@@ -73,19 +110,18 @@ export default function PortfolioSection() {
                 alt={project.title}
                 className="w-full h-full object-cover transition-transform duration-500 ease-out group-hover:scale-110"
               />
-              {/* Hover Gold Overlay */}
-              <div className="absolute inset-0 bg-[#f4c03b]/85 opacity-0 group-hover:opacity-100 transition-all duration-350 flex flex-col items-center justify-center p-5 text-center">
-                <span className="w-12 h-12 bg-[#243344] text-white flex items-center justify-center mb-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
+              <div className="absolute inset-0 bg-[#f4c03b]/80 opacity-0 group-hover:opacity-100 transition-all duration-300 flex flex-col items-center justify-center p-5 text-center">
+                <span className="w-12 h-12 bg-[#243344] text-[#f4c03b] flex items-center justify-center mb-4 translate-y-4 group-hover:translate-y-0 transition-transform duration-300">
                   <Search className="w-5 h-5" />
                 </span>
-                <h3 className="text-[#243344] text-[19px] font-bold leading-snug translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
+                <h3 className="text-[#243344] text-[20px] sm:text-[24px] font-bold leading-snug translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-75">
                   {project.title}
                 </h3>
-                <p className="text-[#243344]/80 text-[13px] uppercase tracking-[0.1em] font-semibold mt-1.5 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">
+                <p className="text-[#243344]/85 text-[12px] uppercase tracking-[0.12em] font-semibold mt-1.5 translate-y-4 group-hover:translate-y-0 transition-transform duration-300 delay-100">
                   {project.category}
                 </p>
               </div>
-            </motion.button>
+            </button>
           ))}
         </div>
       </div>
@@ -145,14 +181,15 @@ export default function PortfolioSection() {
 
               <div className="mt-8 pt-5 border-t border-[#243344]/10 flex items-center justify-between">
                 <span className="text-xs font-semibold text-[#8b8b8b]">
-                  {selectedIndex + 1} / {PROJECTS.length}
+                  {selectedIndex + 1} / {visibleProjects.length}
                 </span>
                 <div className="flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() =>
                       setSelectedIndex(
-                        (selectedIndex - 1 + PROJECTS.length) % PROJECTS.length
+                        (selectedIndex - 1 + visibleProjects.length) %
+                          visibleProjects.length
                       )
                     }
                     aria-label="Previous project"
@@ -163,7 +200,9 @@ export default function PortfolioSection() {
                   <button
                     type="button"
                     onClick={() =>
-                      setSelectedIndex((selectedIndex + 1) % PROJECTS.length)
+                      setSelectedIndex(
+                        (selectedIndex + 1) % visibleProjects.length
+                      )
                     }
                     aria-label="Next project"
                     className="w-10 h-10 bg-[#f1f1f1] hover:bg-[#f4c03b] text-[#243344] flex items-center justify-center transition-colors cursor-pointer"
