@@ -1,4 +1,4 @@
-# XTRA Construction — Home Page UI Clone (Next.js & React)
+# XTRA Construction  Home Page UI Clone (Next.js & React)
 
 A responsive, high-fidelity recreation of the **XtraTheme Construction 2** Home page (`https://xtratheme.com/elementor/construction-2/`) built with **Next.js (App Router)**, **React**, **TypeScript**, **Tailwind CSS**, and **Framer Motion**.
 
@@ -11,8 +11,8 @@ This project faithfully recreates the complete vertical flow of the reference Ho
 All **30 original visual assets** are bundled locally in `public/images/` for fast, reliable loading with zero broken external hotlinks.
 
 ### Included Sections & Features
-- **Top Utility Bar & Navigation Header** — Phone link, social icons, logo, multi-level `Pages` hover dropdown, sticky scroll header, fullscreen Search Overlay modal, and responsive mobile drawer menu.
-- **2-Slide Hero Slider** — Skewed diagonal gold accent stripes extending behind the header, worker cutout graphic, animated headlines, prev/next arrows, pagination dots, and an interactive **YouTube Video Modal** (`Watch video / Why choose us?`).
+- **Top Utility Bar & Navigation Header**  Phone link, social icons, logo, multi-level `Pages` hover dropdown, sticky scroll header, fullscreen Search Overlay modal, and responsive mobile drawer menu.
+- **2-Slide Hero Slider**  Skewed diagonal gold accent stripes extending behind the header, worker cutout graphic, animated headlines, prev/next arrows, pagination dots, and an interactive **YouTube Video Modal** (`Watch video / Why choose us?`).
 - **Features at a Glance** — Dark navy backdrop with **3 interactive 3D flip cards** (`Building Engineering`, `Safety First`, `Road Construction`) working on hover (desktop) and tap (mobile).
 - **About Our Company** — Asymmetric 50/50 split with tilted photo, offset gold block, oversized `ABOUT` watermark, and 2×2 checkmark grid.
 - **Our Construction Services & CTA Banner** — 3 overlapping white service cards with hover bob & full gold inversion, followed by the consultation banner.
